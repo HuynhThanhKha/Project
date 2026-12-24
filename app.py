@@ -80,6 +80,6 @@ print(df[df["Tong_ket"] == diem_thap_nhat]
 so_sinh_vien_dat = (df["Tong_ket"] >= 5).sum()
 print("\nSo sinh vien dat:", so_sinh_vien_dat)
 
-# 8. THONG TIN NGUOI TAO APP
+# 5. THONG TIN NGUOI TAO APP
 st.divider()
 st.caption("Người tạo ứng dụng: [Huynh Thanh Kha] | MSSV: [052206009824]")
