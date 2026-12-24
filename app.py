@@ -4,7 +4,10 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# 1. TAO DU LIEU 10 SINH VIEN
+# 1. TẠO DATAFRAME CHỨA THÔNG TIN 10 SINH VIÊN
+
+import pandas as pd
+
 data = {
     "Ho_va_ten": [
         "Nguyen Van An",
@@ -23,7 +26,12 @@ data = {
     "Cuoi_ky": [9, 8, 7, 9, 8, 7, 10, 6, 8, 10]
 }
 
+# Tạo DataFrame
 df = pd.DataFrame(data)
+
+# Hiển thị bảng dữ liệu
+print("BANG DU LIEU DIEM CUA 10 SINH VIEN:")
+print(df.to_string(index=False))
 
 # 2. TINH DIEM TONG KET
 df["Tong_ket"] = (
