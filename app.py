@@ -41,92 +41,45 @@ df["Tong_ket"] = (
 ).round(2)
 
 # 3. XEP LOAI SINH VIEN
+
 def xep_loai(diem):
     if diem >= 8.5:
         return "Gioi"
-    elif diem >= 7:
+    elif diem >= 7.0:
         return "Kha"
-    elif diem >= 5:
+    elif diem >= 5.0:
         return "Trung binh"
     else:
         return "Yeu"
 
 df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
 
-# 4. GIAO DIEN WEB APP
-st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
+print("\nBANG DIEM VA XEP LOAI SINH VIEN:")
+print(df.to_string(index=False))
 
-st.subheader("1. Bảng điểm sinh viên")
+# 4. THONG KE
 
-bang_diem = df.rename(columns={
-    "Ho_va_ten": "Họ và tên",
-    "Chuyen_can": "Chuyên cần",
-    "Giua_ky": "Giữa kỳ",
-    "Cuoi_ky": "Cuối kỳ",
-    "Tong_ket": "Tổng kết",
-    "Xep_loai": "Xếp loại"
-})
+# a. Tinh diem tong ket trung binh cua lop
+diem_trung_binh = df["Tong_ket"].mean()
+print("\nDiem tong ket trung binh cua lop:",
+      round(diem_trung_binh, 2))
 
-st.dataframe(bang_diem, use_container_width=True)
+# b. Tim sinh vien co diem tong ket cao nhat
+diem_cao_nhat = df["Tong_ket"].max()
+print("\nSinh vien co diem cao nhat:")
+print(df[df["Tong_ket"] == diem_cao_nhat]
+      [["Ho_va_ten", "Tong_ket"]].to_string(index=False))
 
-# 5. THONG KE
-st.subheader("2. Thống kê kết quả")
+# c. Tim sinh vien co diem tong ket thap nhat
+diem_thap_nhat = df["Tong_ket"].min()
+print("\nSinh vien co diem thap nhat:")
+print(df[df["Tong_ket"] == diem_thap_nhat]
+      [["Ho_va_ten", "Tong_ket"]].to_string(index=False))
 
-cot1, cot2, cot3 = st.columns(3)
-
-with cot1:
-    st.metric("Điểm trung bình", round(df["Tong_ket"].mean(), 2))
-
-with cot2:
-    st.metric("Điểm cao nhất", df["Tong_ket"].max())
-
-with cot3:
-    st.metric("Điểm thấp nhất", df["Tong_ket"].min())
-
+# d. Dem so sinh vien dat (Tong ket >= 5)
 so_sinh_vien_dat = (df["Tong_ket"] >= 5).sum()
-st.write("**Số sinh viên đạt:**", so_sinh_vien_dat)
-
-# Hien thi sinh vien cao nhat va thap nhat
-st.write("**Sinh viên có điểm cao nhất:**")
-st.write(df.loc[df["Tong_ket"].idxmax(), "Ho_va_ten"])
-
-st.write("**Sinh viên có điểm thấp nhất:**")
-st.write(df.loc[df["Tong_ket"].idxmin(), "Ho_va_ten"])
-
-# 6. CHON SINH VIEN BANG SELECTBOX
-st.subheader("3. Tra cứu điểm sinh viên")
-
-ten_chon = st.selectbox(
-    "Chọn sinh viên:",
-    df["Ho_va_ten"]
-)
-
-sv = df[df["Ho_va_ten"] == ten_chon].iloc[0]
-
-st.write("**Họ và tên:**", sv["Ho_va_ten"])
-st.write("**Điểm chuyên cần:**", sv["Chuyen_can"])
-st.write("**Điểm giữa kỳ:**", sv["Giua_ky"])
-st.write("**Điểm cuối kỳ:**", sv["Cuoi_ky"])
-st.write("**Điểm tổng kết:**", sv["Tong_ket"])
-st.write("**Xếp loại:**", sv["Xep_loai"])
-
-# 7. VE BIEU DO COT
-st.subheader("4. Biểu đồ điểm tổng kết")
-
-fig, ax = plt.subplots(figsize=(10, 5))
-ax.bar(df["Ho_va_ten"], df["Tong_ket"],
-       color="skyblue", edgecolor="black")
-
-ax.set_title("Điểm tổng kết của 10 sinh viên")
-ax.set_xlabel("Họ và tên sinh viên")
-ax.set_ylabel("Điểm tổng kết")
-ax.set_ylim(0, 10)
-ax.tick_params(axis="x", labelrotation=45)
-
-plt.tight_layout()
-st.pyplot(fig)
-plt.close(fig)
+print("\nSo sinh vien dat:", so_sinh_vien_dat)
 
 # 8. THONG TIN NGUOI TAO APP
 st.divider()
-st.caption("Người tạo ứng dụng: [Họ và tên của bạn] | MSSV: [Mã số sinh viên]")
+st.caption("Người tạo ứng dụng: [Huynh Thanh Kha] | MSSV: [052206009824]")
