@@ -106,4 +106,5 @@ plt.close(fig)
 
 # 8. Thong tin nguoi tao
 st.divider()
-st.caption("Người tạo: THAY_HO_TEN_CUA_BAN | MSSV: THAY_MSSV_CUA_BAN")
+st.caption("Người tạo: Huynh Thanh Kha | MSSV: 052206009824
+")
