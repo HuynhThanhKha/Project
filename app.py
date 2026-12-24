@@ -1,15 +1,22 @@
+# QUAN LY DIEM SINH VIEN - STREAMLIT
+
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# 1. Tao du lieu sinh vien
+# 1. TAO DU LIEU 10 SINH VIEN
 data = {
     "Ho_va_ten": [
-        "Nguyen Van An", "Tran Thi Binh",
-        "Le Van Cuong", "Pham Thi Dung",
-        "Hoang Van Ha", "Vo Thi Lan",
-        "Dang Van Minh", "Bui Van Nam",
-        "Do Thi Phuc", "Nguyen Van Tuan"
+        "Nguyen Van An",
+        "Tran Thi Binh",
+        "Le Van Cuong",
+        "Pham Thi Dung",
+        "Hoang Van Ha",
+        "Vo Thi Lan",
+        "Dang Van Minh",
+        "Bui Van Nam",
+        "Do Thi Phuc",
+        "Nguyen Van Tuan"
     ],
     "Chuyen_can": [9, 8, 7, 10, 8, 7, 9, 6, 8, 10],
     "Giua_ky": [8, 7, 6, 9, 8, 6, 9, 5, 7, 9],
@@ -18,14 +25,14 @@ data = {
 
 df = pd.DataFrame(data)
 
-# 2. Tinh diem tong ket
+# 2. TINH DIEM TONG KET
 df["Tong_ket"] = (
     df["Chuyen_can"] * 0.2
     + df["Giua_ky"] * 0.3
     + df["Cuoi_ky"] * 0.5
 ).round(2)
 
-# 3. Xep loai sinh vien
+# 3. XEP LOAI SINH VIEN
 def xep_loai(diem):
     if diem >= 8.5:
         return "Gioi"
@@ -38,10 +45,12 @@ def xep_loai(diem):
 
 df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
 
-# 4. Tieu de va bang diem
+# 4. GIAO DIEN WEB APP
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 
-bang = df.rename(columns={
+st.subheader("1. Bảng điểm sinh viên")
+
+bang_diem = df.rename(columns={
     "Ho_va_ten": "Họ và tên",
     "Chuyen_can": "Chuyên cần",
     "Giua_ky": "Giữa kỳ",
@@ -50,38 +59,56 @@ bang = df.rename(columns={
     "Xep_loai": "Xếp loại"
 })
 
-st.subheader("Bảng điểm 10 sinh viên")
-st.dataframe(bang, use_container_width=True)
+st.dataframe(bang_diem, use_container_width=True)
 
-# 5. Thong ke
-st.subheader("Thống kê", df["Tong_ket"].min())
+# 5. THONG KE
+st.subheader("2. Thống kê kết quả")
 
-st.write("Số sinh viên đạt:", int((df["Tong_ket"] >= 5).sum()))
+cot1, cot2, cot3 = st.columns(3)
 
-st.write("Sinh viên điểm cao nhất:")
+with cot1:
+    st.metric("Điểm trung bình", round(df["Tong_ket"].mean(), 2))
+
+with cot2:
+    st.metric("Điểm cao nhất", df["Tong_ket"].max())
+
+with cot3:
+    st.metric("Điểm thấp nhất", df["Tong_ket"].min())
+
+so_sinh_vien_dat = (df["Tong_ket"] >= 5).sum()
+st.write("**Số sinh viên đạt:**", so_sinh_vien_dat)
+
+# Hien thi sinh vien cao nhat va thap nhat
+st.write("**Sinh viên có điểm cao nhất:**")
 st.write(df.loc[df["Tong_ket"].idxmax(), "Ho_va_ten"])
 
-st.write("Sinh viên điểm thấp nhất:")
+st.write("**Sinh viên có điểm thấp nhất:**")
 st.write(df.loc[df["Tong_ket"].idxmin(), "Ho_va_ten"])
 
-# 6. Chon sinh vien
-st.subheader("Tra cứu điểm sinh viên")
+# 6. CHON SINH VIEN BANG SELECTBOX
+st.subheader("3. Tra cứu điểm sinh viên")
 
-ten = st.selectbox("Chọn sinh viên", df["Ho_va_ten"])
-sv = df[df["Ho_va_ten"] == ten].iloc[0]
+ten_chon = st.selectbox(
+    "Chọn sinh viên:",
+    df["Ho_va_ten"]
+)
 
-st.write("Họ và tên:", sv["Ho_va_ten"])
-st.write("Điểm chuyên cần:", sv["Chuyen_can"])
-st.write("Điểm giữa kỳ:", sv["Giua_ky"])
-st.write("Điểm cuối kỳ:", sv["Cuoi_ky"])
-st.write("Điểm tổng kết:", sv["Tong_ket"])
-st.write("Xếp loại:", sv["Xep_loai"])
+sv = df[df["Ho_va_ten"] == ten_chon].iloc[0]
 
-# 7. Bieu do cot
-st.subheader("Biểu đồ điểm tổng kết")
+st.write("**Họ và tên:**", sv["Ho_va_ten"])
+st.write("**Điểm chuyên cần:**", sv["Chuyen_can"])
+st.write("**Điểm giữa kỳ:**", sv["Giua_ky"])
+st.write("**Điểm cuối kỳ:**", sv["Cuoi_ky"])
+st.write("**Điểm tổng kết:**", sv["Tong_ket"])
+st.write("**Xếp loại:**", sv["Xep_loai"])
+
+# 7. VE BIEU DO COT
+st.subheader("4. Biểu đồ điểm tổng kết")
 
 fig, ax = plt.subplots(figsize=(10, 5))
-ax.bar(df["Ho_va_ten"], df["Tong_ket"])
+ax.bar(df["Ho_va_ten"], df["Tong_ket"],
+       color="skyblue", edgecolor="black")
+
 ax.set_title("Điểm tổng kết của 10 sinh viên")
 ax.set_xlabel("Họ và tên sinh viên")
 ax.set_ylabel("Điểm tổng kết")
@@ -92,11 +119,6 @@ plt.tight_layout()
 st.pyplot(fig)
 plt.close(fig)
 
-# 8. Thong tin nguoi tao
+# 8. THONG TIN NGUOI TAO APP
 st.divider()
-st.caption("Người tạo: HUYNH_THANH_KHA | MSSV: 052206009824") kết quả")
-
-c1, c2, c3 = st.columns(3)
-c1.metric("Điểm trung bình", round(df["Tong_ket"].mean(), 2))
-c2.metric("Điểm cao nhất", df["Tong_ket"].max())
-c3.metric("Điểm thấp nhất
+st.caption("Người tạo ứng dụng: [Huynh Thanh Kha] | MSSV: [052206009824]")
