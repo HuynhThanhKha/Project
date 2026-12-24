@@ -2,13 +2,7 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-st.set_page_config(
-    page_title="Quản lý điểm sinh viên",
-    page_icon="📚",
-    layout="wide"
-)
-
-# 1. Tao du lieu 10 sinh vien
+# 1. Tao du lieu sinh vien
 data = {
     "Ho_va_ten": [
         "Nguyen Van An", "Tran Thi Binh",
@@ -31,7 +25,7 @@ df["Tong_ket"] = (
     + df["Cuoi_ky"] * 0.5
 ).round(2)
 
-# 3. Xep loai
+# 3. Xep loai sinh vien
 def xep_loai(diem):
     if diem >= 8.5:
         return "Gioi"
@@ -60,12 +54,7 @@ st.subheader("Bảng điểm 10 sinh viên")
 st.dataframe(bang, use_container_width=True)
 
 # 5. Thong ke
-st.subheader("Thống kê kết quả")
-
-c1, c2, c3 = st.columns(3)
-c1.metric("Điểm trung bình", round(df["Tong_ket"].mean(), 2))
-c2.metric("Điểm cao nhất", df["Tong_ket"].max())
-c3.metric("Điểm thấp nhất", df["Tong_ket"].min())
+st.subheader("Thống kê", df["Tong_ket"].min())
 
 st.write("Số sinh viên đạt:", int((df["Tong_ket"] >= 5).sum()))
 
@@ -88,23 +77,26 @@ st.write("Điểm cuối kỳ:", sv["Cuoi_ky"])
 st.write("Điểm tổng kết:", sv["Tong_ket"])
 st.write("Xếp loại:", sv["Xep_loai"])
 
-# 7. Bieu do
+# 7. Bieu do cot
 st.subheader("Biểu đồ điểm tổng kết")
 
-fig, ax = plt.subplots(figsize=(12, 5))
-ax.bar(df["Ho_va_ten"], df["Tong_ket"],
-       color="skyblue", edgecolor="black")
+fig, ax = plt.subplots(figsize=(10, 5))
+ax.bar(df["Ho_va_ten"], df["Tong_ket"])
+ax.set_title("Điểm tổng kết của 10 sinh viên")
 ax.set_xlabel("Họ và tên sinh viên")
 ax.set_ylabel("Điểm tổng kết")
-ax.set_title("Điểm tổng kết của 10 sinh viên")
 ax.set_ylim(0, 10)
 ax.tick_params(axis="x", labelrotation=45)
-plt.tight_layout()
 
+plt.tight_layout()
 st.pyplot(fig)
 plt.close(fig)
 
 # 8. Thong tin nguoi tao
 st.divider()
-st.caption("Người tạo: HuynhThanhKha | MSSV: 052206009824
-")
+st.caption("Người tạo: HUYNH_THANH_KHA | MSSV: 052206009824") kết quả")
+
+c1, c2, c3 = st.columns(3)
+c1.metric("Điểm trung bình", round(df["Tong_ket"].mean(), 2))
+c2.metric("Điểm cao nhất", df["Tong_ket"].max())
+c3.metric("Điểm thấp nhất
